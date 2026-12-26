@@ -9,3 +9,6 @@
 
 /site.js
   Cache-Control: public, max-age=3600
+
+/nyxx/*
+  X-Robots-Tag: noindex
