@@ -52,3 +52,27 @@ form is a public key by design.
 - [ ] Link the Help Me Help You app from `index.html#checkup` once it's in the Microsoft Store
 - [ ] Add Facebook page link to the footer once it exists
 - [ ] Add a phone number to the site and schema if you want calls
+
+## Mixed by Nyxx (`site/nyxx/`, served at /nyxx)
+
+Mom's art site, Magenta Feature Wall design. Kept out of search engines (`noindex`) until it moves to her own domain.
+
+| File | Purpose |
+|---|---|
+| `index.html` | Home page: magenta feature wall (3 paintings), shop by bird, the wall, sold, commissions, about, contact |
+| `painting.html` | One page per painting, at `painting.html?p=<photo-name>` (e.g. `?p=raven-moon`) |
+| `art.js` | Settings (email, Instagram, form key, Sheet link, preview switch) and the backup art list |
+| `site.js` | Reads her Google Sheet and draws both pages |
+| `nyxx.css` | Styles for both pages |
+| `images/` | Painting photos (`name.jpg` plus a smaller `thumb-name.jpg`) |
+
+**Hooking up her Google Sheet (one time):**
+1. Google Sheets > File > Import > upload `nyxx-art-sheet-template.csv` (in this repo) > Replace spreadsheet.
+2. File > Share > Publish to web > pick the sheet, choose **Comma-separated values (.csv)** > Publish, and copy the link.
+3. Paste that link into `sheetCsvUrl` in `site/nyxx/art.js`.
+
+After that, edits in the Sheet show on the site on the next page load, no push needed. If the Sheet can't be read, the site falls back to the list in `art.js`.
+Columns: Photo, Title, Bird, Medium, Size, Price, Status (available/sold), Buy link (an https payment link; blank shows "Reserve it"), Featured (1, 2 or 3 puts it on the magenta wall, 2 is the big middle spot), Notes.
+New photos still go in `site/nyxx/images/` (add a `thumb-` copy too, or the full one is used).
+
+**Before launch:** fill in `email`, `instagram`, `formKey` (Web3Forms, made with her email) in `art.js`, add sizes, prices and Buy links in the Sheet, then set `preview: false`.
